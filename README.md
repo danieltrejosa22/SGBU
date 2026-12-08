@@ -1,6 +1,6 @@
 # SGBU — Sistema de Gestión de Biblioteca Universitaria
 
-Aplicación de escritorio hecha en **C# / WPF (.NET)** con arquitectura **MVVM** para administrar el catálogo, los préstamos, las multas y los usuarios de una biblioteca universitaria.
+Aplicación de escritorio hecha en **C# / WPF (.NET 9.0)** con arquitectura **MVVM** para administrar el catálogo, los préstamos, las multas y los usuarios de una biblioteca universitaria.
 
 ## Qué hace el sistema
 
@@ -13,15 +13,15 @@ Aplicación de escritorio hecha en **C# / WPF (.NET)** con arquitectura **MVVM**
 
 ## Tecnologías usadas
 
-- **.NET / WPF** con patrón **MVVM** (`CommunityToolkit.Mvvm`)
-- **SQL Server** (tablas relacionales, índices y procedimientos almacenados)
+- **.NET 9.0 / WPF** con patrón **MVVM** (`CommunityToolkit.Mvvm`)
+- **SQL Server / LocalDB** (tablas relacionales, índices y procedimientos almacenados)
 - **LiveChartsCore** para gráficos en el dashboard
 - **QuestPDF** y **EPPlus** para generar PDF y Excel
 - **BCrypt.Net** para seguridad de contraseñas
 
 ## Cómo correr el proyecto
 
-1. **Base de datos:** abrir la base de datos en Visual Studio y ejecutar los scripts de esquema y datos para crear `SGBU_DB`, las tablas, los procedimientos almacenados y los registros de prueba (usuarios, catálogo, préstamos vencidos, vigentes y multas).
+1. **Base de datos:** abrir SQL Server / Visual Studio y ejecutar el script de base de datos (`Database/01_Datos_Completos_SGBU.sql`) para crear `SGBU_DB`, las tablas, los procedimientos almacenados y los registros iniciales de prueba (usuarios, catálogo, préstamos activos, vencidos, devueltos y multas).
 2. **Conexión:** revisar la cadena de conexión en el proyecto de datos para asegurarse de que apunte a tu instancia local de SQL Server.
 3. **Ejecución:** abrir la solución en Visual Studio, verificar que `SGBU.UI` esté como proyecto de inicio y presionar **F5**.
 
@@ -29,9 +29,12 @@ Aplicación de escritorio hecha en **C# / WPF (.NET)** con arquitectura **MVVM**
 
 Todos los usuarios de prueba usan la contraseña `Admin123*`:
 
-| Rol | Correo | Carnet / ID |
-| :--- | :--- | :--- |
-| Administrador | `admin@uinnovacion.edu` | `ADMIN-001` |
-| Profesor | `profesor@uinnovacion.edu` | `PROF-001` |
-| Estudiante | `estudiante@uinnovacion.edu` | `EST-001` |
-| Administrativo | `administrativo@uinnovacion.edu` | `ADM-001` |
+| Rol | Correo | Carnet / ID | Escenario / Notas |
+| :--- | :--- | :--- | :--- |
+| Administrador | `admin@uinnovacion.edu` | `ADMIN-001` | Acceso total y administración del sistema |
+| Profesor | `profesor@uinnovacion.edu` | `PROF-001` | Límite de 6 préstamos y 15 días de plazo |
+| Profesor | `elena.solano@uinnovacion.edu` | `PROF-002` | Préstamo activo con 1 renovación ya aplicada |
+| Estudiante | `estudiante@uinnovacion.edu` | `EST-001` | Préstamo activo y préstamo devuelto en historial |
+| Estudiante | `valeria.rojas@uinnovacion.edu` | `EST-002` | Préstamo vencido y multa pendiente (prueba de bloqueo) |
+| Estudiante | `sebastian.castro@uinnovacion.edu` | `EST-003` | Multa pagada histórica y reserva activa |
+| Administrativo | `administrativo@uinnovacion.edu` | `ADM-001` | Gestión operativa con límite de 4 préstamos y 10 días |
