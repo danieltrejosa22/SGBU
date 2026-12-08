@@ -227,42 +227,84 @@ END;
 GO
 
 
-INSERT INTO Roles (Nombre, LimitePrestamos, DiasPrestamo) VALUES
-('Administrador', 10, 30),
-('Profesor', 6, 15),
-('Estudiante', 3, 7),
-('Administrativo', 4, 10);
+-- =============================================
+-- 3. DATOS INICIALES (SEED DATA) - U. INNOVACIÓN
+-- =============================================
 
--- Password para todos los usuarios seed: Admin123*
--- Usuarios genéricos por rol (Contraseña para todos: Admin123*)
-INSERT INTO Usuarios (CarnetDNI, NombreCompleto, Email, Telefono, PasswordHash, RolId) VALUES
-('ADMIN-001', 'Administrador General', 'admin@sgbu.edu', '8888-0001', '$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 1),
-('PROF-001', 'Profesor Universitario', 'profesor@sgbu.edu', '8888-0002', '$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 2),
-('EST-001', 'Estudiante Regular', 'estudiante@sgbu.edu', '8888-0003', '$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 3),
-('ADM-001', 'Personal Administrativo', 'administrativo@sgbu.edu', '8888-0004', '$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 4);
+INSERT INTO Roles (Nombre, LimitePrestamos, DiasPrestamo) VALUES
+(N'Administrador', 10, 30),
+(N'Profesor', 6, 15),
+(N'Estudiante', 3, 7),
+(N'Administrativo', 4, 10);
+
+-- Contraseña para todos los usuarios iniciales: Admin123*
+INSERT INTO Usuarios (CarnetDNI, NombreCompleto, Email, Telefono, PasswordHash, RolId, Activo) VALUES
+(N'ADMIN-001', N'Administrador General', N'admin@uinnovacion.edu', N'8888-0001', N'$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 1, 1),
+(N'PROF-001', N'Dr. Carlos Mendoza Mora', N'profesor@uinnovacion.edu', N'8888-0002', N'$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 2, 1),
+(N'PROF-002', N'M.Sc. Elena Solano Vargas', N'elena.solano@uinnovacion.edu', N'8888-0005', N'$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 2, 1),
+(N'EST-001', N'Daniel Trejos Avilés', N'estudiante@uinnovacion.edu', N'8888-0003', N'$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 3, 1),
+(N'EST-002', N'Valeria Rojas Quesada', N'valeria.rojas@uinnovacion.edu', N'8888-0006', N'$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 3, 1),
+(N'EST-003', N'Sebastián Castro Jiménez', N'sebastian.castro@uinnovacion.edu', N'8888-0007', N'$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 3, 1),
+(N'ADM-001', N'Sofía Valverde Chacón', N'administrativo@uinnovacion.edu', N'8888-0004', N'$2a$11$rBn2G8m0yL6E6f6Q9t5zWeH6v2h7K3xM4yN8pQ1wR5tY9uI0oP2aC', 4, 1);
 
 INSERT INTO ConfiguracionSistema (Clave, Valor) VALUES
-('Tema', 'Claro'),
-('Idioma', 'ES'),
-('MultaPorDia', '50'),
-('MultaTope', '2000'),
-('RutaRespaldoAuto', 'C:\SGBU_Backups');
+(N'Tema', N'Claro'),
+(N'Idioma', N'ES'),
+(N'MultaPorDia', N'50'),
+(N'MultaTope', N'2000'),
+(N'RutaRespaldoAuto', N'C:\SGBU_Backups');
 
--- Libros variados
+-- Libros (incluye libros con stock <= 3 para probar alertas de stock crítico)
 INSERT INTO RecursosBibliograficos (TipoRecurso, ISBN, Titulo, Autor, Genero, AnioPublicacion, Stock, Ubicacion, Editorial, NumeroPaginas)
 VALUES 
-('Libro', '9788420412146', 'Cien años de soledad', 'Gabriel García Márquez', 'Literatura', 1967, 6, 'Estante L-01', 'Sudamericana', 496),
-('Libro', '9788497592208', 'El Principito', 'Antoine de Saint-Exupéry', 'Ficción', 1943, 4, 'Estante L-05', 'Salamandra', 96),
-('Libro', '9788499924526', 'Sapiens: De animales a dioses', 'Yuval Noah Harari', 'Historia', 2014, 5, 'Estante H-10', 'Debate', 496);
+(N'Libro', N'9788420412146', N'Cien años de soledad', N'Gabriel García Márquez', N'Literatura', 1967, 6, N'Estante L-01', N'Sudamericana', 496),
+(N'Libro', N'9788497592208', N'El Principito', N'Antoine de Saint-Exupéry', N'Ficción', 1943, 4, N'Estante L-05', N'Salamandra', 96),
+(N'Libro', N'9788499924526', N'Sapiens: De animales a dioses', N'Yuval Noah Harari', N'Historia', 2014, 5, N'Estante H-10', N'Debate', 496),
+(N'Libro', N'9780132350884', N'Clean Code: Manual de estilo para el desarrollo ágil de software', N'Robert C. Martin', N'Ingeniería de Software', 2008, 2, N'Estante I-01', N'Prentice Hall', 464),
+(N'Libro', N'9788448190330', N'Fundamentos de Bases de Datos', N'Abraham Silberschatz', N'Bases de Datos', 2014, 3, N'Estante I-04', N'McGraw-Hill', 1008),
+(N'Libro', N'9786073238458', N'Cálculo de una variable: Trascendentes tempranas', N'James Stewart', N'Matemáticas', 2018, 7, N'Estante M-02', N'Cengage Learning', 792),
+(N'Libro', N'9788420681863', N'1984', N'George Orwell', N'Ciencia Ficción', 1949, 1, N'Estante L-08', N'Alianza Editorial', 352);
 
 -- Revistas académicas y científicas
 INSERT INTO RecursosBibliograficos (TipoRecurso, ISBN, Titulo, Autor, Genero, AnioPublicacion, Stock, Ubicacion, NumeroEdicion, Periodicidad)
 VALUES 
-('Revista', '9770028083002', 'National Geographic en Español', 'National Geographic Society', 'Ciencia y Naturaleza', 2025, 3, 'Hemeroteca H-01', 142, 'Mensual'),
-('Revista', '9770036807003', 'Investigación y Ciencia', 'Prensa Científica', 'Divulgación Científica', 2024, 2, 'Hemeroteca H-04', 89, 'Bimestral');
+(N'Revista', N'9770028083002', N'National Geographic en Español', N'National Geographic Society', N'Ciencia y Naturaleza', 2025, 3, N'Hemeroteca H-01', 142, N'Mensual'),
+(N'Revista', N'9770036807003', N'Investigación y Ciencia', N'Prensa Científica', N'Divulgación Científica', 2024, 2, N'Hemeroteca H-04', 89, N'Bimestral'),
+(N'Revista', N'9771045921004', N'IEEE Software Magazine', N'IEEE Computer Society', N'Tecnología e Ingeniería', 2026, 4, N'Hemeroteca H-06', 43, N'Bimestral'),
+(N'Revista', N'9771659283009', N'Revista Tecnología en Marcha', N'Editorial Tecnológica', N'Ingeniería y Ciencias', 2025, 5, N'Hemeroteca H-02', 38, N'Trimestral');
 
 -- Tesis universitarias
 INSERT INTO RecursosBibliograficos (TipoRecurso, ISBN, Titulo, Autor, Genero, AnioPublicacion, Stock, Ubicacion, Universidad, GradoAcademico)
 VALUES 
-('Tesis', '9789968123457', 'Impacto de las Energías Renovables en la Matriz Eléctrica', 'Laura Méndez Solís', 'Ingeniería Ambiental', 2025, 2, 'Archivo T-02', 'Universidad Hispanoamericana', 'Licenciatura'),
-('Tesis', '9789968543217', 'Estrategias de Marketing Digital para PYMES Costarricenses', 'Andrés Vargas Mora', 'Administración de Empresas', 2024, 3, 'Archivo T-07', 'Universidad Hispanoamericana', 'Maestría');
+(N'Tesis', N'9789968123457', N'Impacto de las Energías Renovables en la Matriz Eléctrica', N'Laura Méndez Solís', N'Ingeniería Ambiental', 2025, 2, N'Archivo T-02', N'Universidad Innovación', N'Licenciatura'),
+(N'Tesis', N'9789968543217', N'Estrategias de Marketing Digital para PYMES Costarricenses', N'Andrés Vargas Mora', N'Administración de Empresas', 2024, 3, N'Archivo T-07', N'Universidad Innovación', N'Maestría'),
+(N'Tesis', N'9789968001122', N'Arquitectura de Microservicios y Seguridad en Sistemas Académicos', N'Mariana Salas Pineda', N'Ingeniería en Sistemas', 2026, 2, N'Archivo T-10', N'Universidad Innovación', N'Licenciatura');
+
+-- =============================================
+-- 4. MOVIMIENTOS INICIALES (PRÉSTAMOS, MULTAS Y RESERVAS)
+-- =============================================
+
+-- Préstamos: 2 Activos, 1 Vencido (para probar alertas y bloqueos) y 2 Devueltos
+INSERT INTO Prestamos (RecursoId, UsuarioId, FechaPrestamo, FechaVencimiento, FechaDevolucion, RenovacionesCount, Estado) VALUES
+(4, 4, DATEADD(DAY, -2, SYSDATETIME()), DATEADD(DAY, 5, SYSDATETIME()), NULL, 0, N'Activo'),
+(6, 2, DATEADD(DAY, -4, SYSDATETIME()), DATEADD(DAY, 11, SYSDATETIME()), NULL, 1, N'Activo'),
+(5, 5, DATEADD(DAY, -12, SYSDATETIME()), DATEADD(DAY, -5, SYSDATETIME()), NULL, 0, N'Vencido'),
+(1, 4, DATEADD(DAY, -20, SYSDATETIME()), DATEADD(DAY, -13, SYSDATETIME()), DATEADD(DAY, -14, SYSDATETIME()), 0, N'Devuelto'),
+(8, 6, DATEADD(DAY, -15, SYSDATETIME()), DATEADD(DAY, -8, SYSDATETIME()), DATEADD(DAY, -3, SYSDATETIME()), 0, N'Devuelto');
+
+-- Multas: 1 Pendiente (asociada al préstamo vencido de EST-002) y 1 Pagada (histórica de EST-003)
+INSERT INTO Multas (UsuarioId, PrestamoId, DiasRetraso, Monto, Estado, FechaGeneracion, FechaPago) VALUES
+(5, 3, 5, 250.00, N'Pendiente', DATEADD(DAY, -5, SYSDATETIME()), NULL),
+(6, 5, 5, 250.00, N'Pagada', DATEADD(DAY, -3, SYSDATETIME()), DATEADD(DAY, -1, SYSDATETIME()));
+
+-- Reservas de prueba
+INSERT INTO Reservas (RecursoId, UsuarioId, FechaReserva, Estado) VALUES
+(4, 6, DATEADD(HOUR, -6, SYSDATETIME()), N'Activa'),
+(7, 3, DATEADD(DAY, -1, SYSDATETIME()), N'Activa');
+
+-- Registros iniciales de Auditoría
+INSERT INTO Auditoria (UsuarioId, Accion, Detalle, FechaHora) VALUES
+(1, N'INICIALIZACION_SISTEMA', N'Carga inicial de catálogo, roles y usuarios de Universidad Innovación.', DATEADD(DAY, -20, SYSDATETIME())),
+(1, N'REGISTRO_PRESTAMO', N'Préstamo registrado para el carnet EST-001 (ISBN 9780132350884).', DATEADD(DAY, -2, SYSDATETIME())),
+(1, N'GENERACION_MULTA', N'Multa pendiente generada por 5 días de retraso al usuario EST-002.', DATEADD(DAY, -5, SYSDATETIME()));
+GO
