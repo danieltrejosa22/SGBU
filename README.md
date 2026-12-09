@@ -13,7 +13,7 @@ Aplicación de escritorio hecha en **C# / WPF (.NET 9.0)** con arquitectura **MV
 
 ## Tecnologías usadas
 
-- **.NET 9.0 / WPF** con patrón **MVVM** (`CommunityToolkit.Mvvm`)
+- **.NET 10.0 / WPF** con patrón **MVVM** (`CommunityToolkit.Mvvm`)
 - **SQL Server / LocalDB** (tablas relacionales, índices y procedimientos almacenados)
 - **LiveChartsCore** para gráficos en el dashboard
 - **QuestPDF** y **EPPlus** para generar PDF y Excel
